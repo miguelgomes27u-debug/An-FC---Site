@@ -1113,7 +1113,6 @@
             activeBtn.classList.add('bg-anca-green', 'text-white');
         }
 /* -------------------------------------------------------------------
-        /* -------------------------------------------------------------------
            NOTÍCIAS & FILTROS
         -------------------------------------------------------------------- */
         const newsArticles = [
@@ -1197,7 +1196,9 @@
             document.getElementById('news-modal-body').innerHTML = art.paragraphs.map(p => `<p class="text-sm leading-relaxed text-slate-200">${p}</p>`).join('');
             openModal('news-modal');
         }
-6. SIMULADOR CARTÃO DE SÓCIO & CAPTAÇÕES
+
+        /* -------------------------------------------------------------------
+           6. SIMULADOR CARTÃO DE SÓCIO & CAPTAÇÕES
         -------------------------------------------------------------------- */
         function updateMemberCardPreview(val) {
             const nameEl = document.getElementById('card-preview-name');
