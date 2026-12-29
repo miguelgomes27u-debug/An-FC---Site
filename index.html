@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ançã Futebol Clube | Portal Oficial Alviverde</title>
-    <meta name="description" content="Site oficial multi-página do Ançã Futebol Clube. Navegue autonomamente por Clube, Futebol & Formação, Sócios & Bilheteira, Loja Oficial, Notícias e Pagamentos Online.">
+    <meta name="description" content="Proposta de website do Ançã Futebol Clube. Consulte informações sobre o clube, futebol, formação, sócios, loja e notícias.">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +43,7 @@
         /* Padrões Alviverdes e Estética Institucional */
         .hero-bg {
             background-image: linear-gradient(125deg, rgba(2, 48, 27, 0.96) 0%, rgba(3, 71, 40, 0.90) 55%, rgba(0, 122, 67, 0.84) 100%),
-                              url('https://images.unsplash.com/photo-1518605368461-1ee7e1611145?auto=format&fit=crop&w=1920&q=80');
+                              linear-gradient(135deg, #02301B, #087B48);
             background-size: cover;
             background-position: center;
         }
@@ -191,7 +191,6 @@
                 <div class="flex items-center gap-4">
                     <button onclick="navigateTo('socios')" class="hover:text-white transition-colors cursor-pointer">Portal do Sócio</button>
                     <span class="text-white/25">|</span>
-                    <button onclick="openCheckoutModal()" class="text-anca-vibrant hover:underline font-semibold cursor-pointer">Pagamentos Online (MB WAY / Multibanco / PayPal)</button>
                 </div>
             </div>
         </div>
@@ -226,26 +225,11 @@
                     <button data-page="socios" onclick="navigateTo('socios')" class="nav-link px-3.5 py-2 rounded-lg text-xs font-heading font-bold uppercase tracking-wider text-white/90 hover:text-white hover:bg-white/10 transition-all cursor-pointer">
                         Sócios & Bilheteira
                     </button>
-                    <button data-page="loja" onclick="navigateTo('loja')" class="nav-link px-3.5 py-2 rounded-lg text-xs font-heading font-bold uppercase tracking-wider text-white/90 hover:text-white hover:bg-white/10 transition-all cursor-pointer">
-                        Loja Oficial
-                    </button>
                     <button data-page="noticias" onclick="navigateTo('noticias')" class="nav-link px-3.5 py-2 rounded-lg text-xs font-heading font-bold uppercase tracking-wider text-white/90 hover:text-white hover:bg-white/10 transition-all cursor-pointer">
                         Notícias
                     </button>
                 </nav>
-
-                <!-- Ações Rápidas: Carrinho / Checkout & Menu Mobile -->
-                <div class="flex items-center gap-2.5">
-                    <!-- Botão de Checkout / Carrinho -->
-                    <button onclick="openCheckoutModal()" class="relative inline-flex items-center gap-2 bg-white hover:bg-anca-light text-anca-green font-display font-bold uppercase tracking-wider text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl shadow-lg transition-all cursor-pointer">
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-anca-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-                        <span class="hidden sm:inline">Pagamentos</span>
-                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-anca-green text-white text-[11px] font-sans font-bold">
-                            0
-                        </span>
-                    </button>
-
-                    <!-- Botão Abrir Menu Mobile/Tablet -->
+                <!-- Menu Mobile/Tablet -->
                     <button id="mobile-drawer-btn" aria-label="Abrir Menu de Navegação" class="xl:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
@@ -292,10 +276,6 @@
                     <span>Sócios & Bilheteira</span>
                     <span>→</span>
                 </button>
-                <button data-page="loja" onclick="navigateTo('loja')" class="nav-link w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-heading font-bold uppercase tracking-wider text-left text-white/90 hover:bg-white/10 transition-colors cursor-pointer">
-                    <span>Loja Oficial</span>
-                    <span>→</span>
-                </button>
                 <button data-page="noticias" onclick="navigateTo('noticias')" class="nav-link w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-heading font-bold uppercase tracking-wider text-left text-white/90 hover:bg-white/10 transition-colors cursor-pointer">
                     <span>Notícias</span>
                     <span>→</span>
@@ -304,9 +284,6 @@
         </div>
 
         <div class="p-4 border-t border-white/10 bg-anca-deep/50 space-y-2.5">
-            <button onclick="closeMobileDrawer(); openCheckoutModal();" class="w-full py-3 px-4 rounded-xl bg-anca-vibrant text-anca-dark font-display font-bold uppercase tracking-wider text-sm shadow-lg cursor-pointer">
-                Ir para Pagamentos / Checkout
-            </button>
             <a href="https://www.google.com/maps/search/?api=1&query=Parque+Desportivo+de+Anca+Campo+Dr+Americo+Couto+Cantanhede" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-white/10 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
                 <span>Localização do Estádio (Maps)</span>
             </a>
@@ -338,7 +315,7 @@
                             </h1>
 
                             <p class="text-base sm:text-lg text-emerald-50/90 leading-relaxed mb-8 max-w-2xl font-light">
-                                Bem-vindo à casa digital do Ançã Futebol Clube. Explore autonomamente a nossa história desde 1941, consulte o plantel e calendário, torne-se sócio ou adquira bilhetes e merchandising oficial com pagamento online rápido e seguro.
+                                Bem-vindo à casa digital do Ançã Futebol Clube. Explore a nossa história desde 1941, conheça as equipas e os escalões de formação, acompanhe as notícias e descubra como fazer parte do clube.
                             </p>
 
                             <!-- Atalhos Diretos para as Páginas -->
@@ -349,9 +326,6 @@
                                 </button>
                                 <button onclick="navigateTo('futebol')" class="inline-flex items-center gap-2 bg-anca-green/60 hover:bg-anca-green text-white border border-white/30 font-display font-semibold uppercase tracking-wider text-sm sm:text-base px-6 py-3.5 rounded-xl transition-all cursor-pointer">
                                     <span>Plantel & Resultados</span>
-                                </button>
-                                <button onclick="navigateTo('loja')" class="inline-flex items-center gap-2 bg-anca-dark/70 hover:bg-anca-dark text-anca-vibrant border border-anca-vibrant/40 font-display font-semibold uppercase tracking-wider text-sm sm:text-base px-6 py-3.5 rounded-xl transition-all cursor-pointer">
-                                    <span>Loja Oficial</span>
                                 </button>
                             </div>
                         </div>
@@ -402,9 +376,7 @@
                                 <div class="flex flex-col items-center">
                                     <span class="font-display font-bold text-2xl sm:text-3xl text-slate-300">VS</span>
                                     <span class="mt-1.5 px-3 py-1 bg-anca-light text-anca-green font-bold text-xs rounded-lg border border-anca-green/20">DOM, 15:00H</span>
-                                    <button onclick="addToCart('bilhete-j11', 'Bilhete Jogo: Ançã FC vs AD Nogueirense (Bancada Central)', 5.00, 'Bilheteira')" class="mt-2.5 px-3 py-1 bg-anca-green hover:bg-anca-deep text-white font-display font-bold text-[11px] uppercase tracking-wider rounded-lg shadow transition-colors cursor-pointer">
-                                        Comprar Bilhete (5€)
-                                    </button>
+                                    <a href="mailto:geral@ancafc.pt?subject=Informações%20sobre%20o%20clube" class="px-3 py-2 rounded-lg bg-anca-green text-white text-xs font-bold uppercase">Contactar o clube</a>
                                 </div>
 
                                 <div class="flex flex-col items-center">
@@ -473,23 +445,13 @@
                                 </button>
                                 <button onclick="navigateTo('socios')" class="p-3.5 rounded-xl bg-white/5 hover:bg-anca-green/40 border border-white/10 text-left transition-all cursor-pointer group">
                                     <span class="block font-display font-bold text-base uppercase text-white group-hover:text-anca-vibrant">Sócios & Bilheteira</span>
-                                    <span class="block text-xs text-emerald-100/70 mt-0.5">Quotas, Cartão Digital e Bilhetes</span>
-                                </button>
-                                <button onclick="navigateTo('loja')" class="p-3.5 rounded-xl bg-white/5 hover:bg-anca-green/40 border border-white/10 text-left transition-all cursor-pointer group">
-                                    <span class="block font-display font-bold text-base uppercase text-white group-hover:text-anca-vibrant">Loja Oficial</span>
-                                    <span class="block text-xs text-emerald-100/70 mt-0.5">Equipamentos 26/27 e Cachecóis</span>
+                                    <span class="block text-xs text-emerald-100/70 mt-0.5">Informações para sócios e adeptos</span>
                                 </button>
                             </div>
                         </div>
 
-                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-                            <div class="text-xs text-emerald-100/80">
-                                <strong class="text-white block">Pagamentos Digitais Ativos</strong>
-                                <span>MB WAY, Multibanco, PayPal e Cartão</span>
-                            </div>
-                            <button onclick="openCheckoutModal()" class="px-4 py-2 rounded-xl bg-anca-vibrant text-anca-dark font-display font-bold uppercase text-xs tracking-wider shadow cursor-pointer">
-                                Pagar Agora
-                            </button>
+                        <div class="mt-5 pt-4 border-t border-white/10">
+                            <p class="text-xs text-emerald-100/80">Para informações sobre inscrições, quotas ou bilhetes, contacte a secretaria do clube.</p>
                         </div>
                     </div>
                 </div>
@@ -548,7 +510,7 @@
                         <div class="bg-white p-4 rounded-2xl shadow-xl border border-emerald-100">
                             <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1000&q=80"
                                  alt="Parque Desportivo de Ançã"
-                                 onerror="this.src='https://placehold.co/800x500/007A43/FFFFFF?text=Parque+Desportivo+de+Anca'"
+                                 onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNjIwIiB2aWV3Qm94PSIwIDAgOTAwIDYyMCI+CiAgICA8ZGVmcz4KICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwMjMwMUIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODdCNDgiLz48L2xpbmVhckdyYWRpZW50PgogICAgICA8bGluZWFyR3JhZGllbnQgaWQ9IndoaXRlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U3ZWVlOSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTcwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjE4IiBzdGREZXZpYXRpb249IjE4IiBmbG9vZC1jb2xvcj0iIzAwMWIwZSIgZmxvb2Qtb3BhY2l0eT0iLjM1Ii8+PC9maWx0ZXI+CiAgICA8L2RlZnM+CiAgICA8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYyMCIgZmlsbD0iI2VlZjVmMCIvPgogICAgPHJlY3QgeD0iMjgiIHk9IjI4IiB3aWR0aD0iODQ0IiBoZWlnaHQ9IjU2NCIgcng9IjM0IiBmaWxsPSJ1cmwoI2JnKSIvPgogICAgPGNpcmNsZSBjeD0iNzQwIiBjeT0iMTE1IiByPSIxMTUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4wNDUiLz4KICAgIDxjaXJjbGUgY3g9IjE0MCIgY3k9IjUwMCIgcj0iMTUwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMDM1Ii8+CiAgICA8ZyBmaWx0ZXI9InVybCgjc2hhZG93KSI+CiAgICAgICAgICA8cGF0aCBkPSJNMjcwIDE4MCBMNjMwIDE4MCBMNjMwIDQzMCBMNDUwIDUwMCBMMjcwIDQzMFoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2Q1ZTRkYSIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNMjcwIDE4MCBINjMwIFYyNDUgSDI3MFoiIGZpbGw9IiMwODdCNDgiLz4KICAgICAgICAgIDxwYXRoIGQ9Ik0yNzAgMzY1IEg2MzAgVjQzMCBMNDUwIDUwMCBMMjcwIDQzMFoiIGZpbGw9IiMwODdCNDgiLz4KICAgICAgICAgIDxjaXJjbGUgY3g9IjQ1MCIgY3k9IjMxNSIgcj0iNzAiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzA4N0I0OCIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgICAgICAgICA8dGV4dCB4PSI0NTAiIHk9IjMyNiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjM0IiBmb250LXdlaWdodD0iOTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMDg3QjQ4Ij5BRkM8L3RleHQ+CiAgICAgICAgPC9nPgogICAgPHRleHQgeD0iNDUwIiB5PSIgZWlnaHR5IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMSI+IDwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ1MCIgeT0iNTU1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI4MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPlBhcnF1ZSBEZXNwb3J0aXZvIGRlIEFuw6fDozwvdGV4dD4KICAgIDx0ZXh0IHg9IjQ1MCIgeT0iNTgwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGxldHRlci1zcGFjaW5nPSIzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYjllOGNmIj5BTsOHw4MgRkMg4oCiIElNQUdFTSBJTFVTVFJBVElWQTwvdGV4dD4KICAgIDwvc3ZnPg=='"
                                  class="w-full h-72 sm:h-80 object-cover rounded-xl mb-4">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-2">
                                 <div>
@@ -616,7 +578,7 @@
         <!-- ===============================================================
              PÁGINA 3: FUTEBOL & FORMAÇÃO (PLANTEL, TABELA E CAPTAÇÕES)
         ================================================================ -->
-        <section id="futebol" class="page-view py-12 sm:py-16 bg-white">
+        <section id="page-futebol" class="page-view py-12 sm:py-16 bg-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="mb-10 border-b border-emerald-100 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>
@@ -697,9 +659,7 @@
                                 <span class="text-xs font-bold text-anca-green uppercase">Jornada 11 • Domingo, 15:00h</span>
                                 <p class="font-display font-bold text-lg text-anca-dark mt-1">Ançã FC vs AD Nogueirense</p>
                                 <p class="text-xs text-slate-500 mt-0.5">Parque Desportivo de Ançã (Casa)</p>
-                                <button onclick="addToCart('bilhete-j11', 'Bilhete Jogo: Ançã FC vs AD Nogueirense', 5.00, 'Bilheteira')" class="mt-3 px-3.5 py-1.5 rounded-lg bg-anca-green text-white text-xs font-display font-bold uppercase tracking-wider cursor-pointer">
-                                    Reservar Bilhete (5€)
-                                </button>
+                                <a href="mailto:geral@ancafc.pt?subject=Informações%20sobre%20bilhetes" class="mt-3 inline-block px-3.5 py-1.5 rounded-lg bg-anca-green text-white text-xs font-display font-bold uppercase tracking-wider">Informações sobre bilhetes</a>
                             </div>
                             <div class="p-4 bg-white rounded-xl border border-slate-200">
                                 <span class="text-xs font-bold text-slate-400 uppercase">Jornada 12 • Domingo seguinte, 15:00h</span>
@@ -755,16 +715,16 @@
         </section>
 
         <!-- ===============================================================
-             PÁGINA 4: SÓCIOS & BILHETEIRA (COM ADIÇÃO DIRETA AO PAGAMENTO)
+             PÁGINA 4: SÓCIOS & BILHETEIRA
         ================================================================ -->
         <section id="page-socios" class="page-view py-12 sm:py-16 pitch-pattern text-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="mb-10 border-b border-white/15 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>
                         <span class="inline-block text-xs font-bold uppercase tracking-widest text-anca-vibrant bg-white/10 px-3 py-1 rounded-full mb-2">Comunidade Alviverde</span>
-                        <h1 class="font-display font-bold text-3xl sm:text-5xl uppercase">Sócios & Bilheteira Online</h1>
+                        <h1 class="font-display font-bold text-3xl sm:text-5xl uppercase">Sócios & Bilheteira</h1>
                     </div>
-                    <p class="text-emerald-100/80 text-sm max-w-md">Adere como sócio, paga a tua quota anual ou compra bilhetes de jogo com MB WAY, Multibanco, PayPal ou Cartão.</p>
+                    <p class="text-emerald-100/80 text-sm max-w-md">Consulta informações sobre a associação ao clube e a bilheteira.</p>
                 </div>
 
                 <!-- Simulador de Cartão de Sócio Oficial -->
@@ -817,124 +777,52 @@
                     </div>
                 </div>
 
-                <!-- Planos de Quotas com Pagamento Direto -->
-                <h2 class="font-display font-bold text-2xl uppercase mb-6 text-anca-vibrant">1. Quotas & Adesão de Sócio (Pagamento Online)</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
-                    <div class="bg-anca-dark/90 rounded-2xl p-6 border border-white/15 flex flex-col justify-between">
-                        <div>
-                            <span class="text-xs font-bold uppercase text-anca-vibrant">Dos 6 aos 17 Anos</span>
-                            <h3 class="font-display font-bold text-2xl uppercase mt-1">Sócio Jovem</h3>
-                            <p class="font-display font-bold text-4xl my-3">15,00€ <span class="text-xs font-sans font-normal text-emerald-200">/ ano</span></p>
-                            <ul class="space-y-2 text-sm text-emerald-100/85 mb-6">
-                                <li>✓ Cartão de Sócio Alviverde</li>
-                                <li>✓ Entrada gratuita nos jogos em casa</li>
-                                <li>✓ 10% desconto na Loja Oficial</li>
-                            </ul>
-                        </div>
-                        <button onclick="addToCart('quota-jovem', 'Quota Anual: Sócio Jovem (2026/27)', 15.00, 'Quotas de Sócio', true)" class="w-full py-3 rounded-xl bg-white/15 hover:bg-white hover:text-anca-green font-display font-bold uppercase text-sm tracking-wider transition-all cursor-pointer">
-                            Pagar Quota Jovem (15€)
-                        </button>
+                <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-anca-dark text-white rounded-2xl p-6">
+                        <h2 class="font-display font-bold text-2xl uppercase text-anca-vibrant mb-3">Como ser sócio</h2>
+                        <p class="text-sm text-emerald-100/85 leading-relaxed">Se pretende tornar-se sócio do Ançã FC ou obter informações sobre as categorias de associado, contacte a secretaria do clube.</p>
+                        <a href="mailto:geral@ancafc.pt?subject=Informações%20sobre%20associação" class="inline-block mt-5 px-5 py-3 rounded-xl bg-anca-vibrant text-anca-dark font-display font-bold uppercase text-sm">Contactar o clube</a>
                     </div>
-
-                    <div class="bg-white text-anca-dark rounded-2xl p-7 border-4 border-anca-vibrant shadow-2xl flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold uppercase text-anca-green">A partir dos 18 Anos</span>
-                                <span class="px-2 py-0.5 bg-anca-green text-white text-[10px] font-bold uppercase rounded">Recomendado</span>
-                            </div>
-                            <h3 class="font-display font-bold text-3xl uppercase mt-1">Sócio Efetivo</h3>
-                            <p class="font-display font-bold text-4xl text-anca-green my-3">30,00€ <span class="text-xs font-sans font-normal text-slate-500">/ ano</span></p>
-                            <ul class="space-y-2 text-sm text-slate-700 mb-6">
-                                <li>✓ Acesso livre a todos os jogos do Campeonato em Ançã</li>
-                                <li>✓ Direito de voto nas Assembleias Gerais</li>
-                                <li>✓ Descontos nos parceiros comerciais de Ançã</li>
-                            </ul>
-                        </div>
-                        <button onclick="addToCart('quota-efetivo', 'Quota Anual: Sócio Efetivo (2026/27)', 30.00, 'Quotas de Sócio', true)" class="w-full py-3.5 rounded-xl bg-anca-green hover:bg-anca-deep text-white font-display font-bold uppercase text-sm tracking-wider shadow-lg transition-all cursor-pointer">
-                            Pagar Quota Efetivo (30€)
-                        </button>
-                    </div>
-
-                    <div class="bg-anca-dark/90 rounded-2xl p-6 border border-white/15 flex flex-col justify-between">
-                        <div>
-                            <span class="text-xs font-bold uppercase text-anca-vibrant">Diáspora & Simpatizantes</span>
-                            <h3 class="font-display font-bold text-2xl uppercase mt-1">Sócio Correspondente</h3>
-                            <p class="font-display font-bold text-4xl my-3">20,00€ <span class="text-xs font-sans font-normal text-emerald-200">/ ano</span></p>
-                            <ul class="space-y-2 text-sm text-emerald-100/85 mb-6">
-                                <li>✓ Envio do Cartão para qualquer morada</li>
-                                <li>✓ Entrada livre sempre que visitar Ançã</li>
-                                <li>✓ Newsletter exclusiva do clube</li>
-                            </ul>
-                        </div>
-                        <button onclick="addToCart('quota-corresp', 'Quota Anual: Sócio Correspondente (2026/27)', 20.00, 'Quotas de Sócio', true)" class="w-full py-3 rounded-xl bg-white/15 hover:bg-white hover:text-anca-green font-display font-bold uppercase text-sm tracking-wider transition-all cursor-pointer">
-                            Pagar Correspondente (20€)
-                        </button>
+                    <div class="bg-white text-anca-dark rounded-2xl p-6 border border-emerald-100 shadow-sm">
+                        <h2 class="font-display font-bold text-2xl uppercase mb-3">Bilheteira</h2>
+                        <p class="text-sm text-slate-600 leading-relaxed">Para informações sobre jogos, bilhetes, condições de entrada e disponibilidade, entre em contacto com o Ançã FC.</p>
+                        <a href="mailto:geral@ancafc.pt?subject=Informações%20sobre%20bilheteira" class="inline-block mt-5 px-5 py-3 rounded-xl bg-anca-green text-white font-display font-bold uppercase text-sm">Pedir informações</a>
                     </div>
                 </div>
 
-                <!-- Bilheteira Próximo Jogo -->
-                <h2 class="font-display font-bold text-2xl uppercase mb-6 text-anca-vibrant">2. Bilheteira • Próximo Jogo em Casa</h2>
-                <div class="bg-white text-anca-dark rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
-                    <div>
-                        <span class="px-2.5 py-0.5 bg-anca-light text-anca-green font-bold text-xs uppercase rounded">Domingo, 15:00H • Campo Dr. Américo Couto</span>
-                        <h3 class="font-display font-bold text-2xl uppercase mt-2">Ançã FC vs AD Nogueirense</h3>
-                        <p class="text-sm text-slate-600 mt-1">Bilhete de Público Geral (Bancada Central). Sócios com quota 2026/27 regularizada têm entrada gratuita.</p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
-                        <button onclick="addToCart('bilhete-geral', 'Bilhete Público Geral: Ançã FC vs AD Nogueirense', 5.00, 'Bilheteira', true)" class="px-5 py-3 rounded-xl bg-anca-green hover:bg-anca-deep text-white font-display font-bold uppercase text-sm tracking-wider shadow cursor-pointer">
-                            Comprar Bilhete Geral (5,00€)
-                        </button>
-                        <button onclick="addToCart('bilhete-acompanhante', 'Bilhete Acompanhante de Sócio: Ançã FC vs AD Nogueirense', 2.50, 'Bilheteira', true)" class="px-5 py-3 rounded-xl bg-anca-offwhite hover:bg-anca-light text-anca-dark border border-emerald-200 font-display font-bold uppercase text-sm tracking-wider cursor-pointer">
-                            Acompanhante Sócio (2,50€)
-                        </button>
-                    </div>
-                </div>
             </div>
         </section>
 
-        <!-- ===============================================================
-             PÁGINA 5: LOJA OFICIAL ALVIVERDE
-        ================================================================ -->
-        <section id="page-loja" class="page-view py-12 sm:py-16 alviverde-stripes-light">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="mb-10 border-b border-emerald-200 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
-                    <div>
-                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-anca-green bg-anca-green/10 px-3 py-1 rounded-full mb-2">Merchandising Oficial</span>
-                        <h1 class="font-display font-bold text-3xl sm:text-5xl text-anca-dark uppercase">Loja Oficial Ançã FC</h1>
-                    </div>
-                    <button onclick="openCheckoutModal()" class="inline-flex items-center gap-2 bg-anca-dark hover:bg-anca-green text-white font-display font-bold uppercase tracking-wider text-sm px-5 py-3 rounded-xl shadow transition-colors cursor-pointer">
-                        <span>Ver Carrinho & Pagar</span>
-                        <span id="store-cart-count" class="px-2 py-0.5 rounded-full bg-anca-vibrant text-anca-dark text-xs font-sans font-bold">0</span>
-                    </button>
-                </div>
 
-                <div id="store-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-                    <!-- Preenchido via JS -->
-                </div>
-            </div>
-        </section>
 
         <!-- ===============================================================
-             PÁGINA 6: NOTÍCIAS & COMUNICADOS
+             PÁGINA: NOTÍCIAS & COMUNICADOS
         ================================================================ -->
-        <section id="page-noticias" class="page-view py-12 sm:py-16 bg-white">
+        <section id="page-noticias" class="page-view py-12 sm:py-16 bg-slate-50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="mb-10 border-b border-emerald-100 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
-                    <div>
-                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-anca-green bg-anca-green/10 px-3 py-1 rounded-full mb-2">Sala de Imprensa</span>
-                        <h1 class="font-display font-bold text-3xl sm:text-5xl text-anca-dark uppercase">Notícias & Comunicados</h1>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="filterNews('TODAS')" class="news-filter px-3.5 py-1.5 rounded-lg bg-anca-green text-white text-xs font-bold uppercase cursor-pointer">Todas</button>
-                        <button onclick="filterNews('Equipa Sénior')" class="news-filter px-3.5 py-1.5 rounded-lg bg-anca-offwhite text-slate-700 hover:bg-anca-light text-xs font-bold uppercase cursor-pointer">Equipa Sénior</button>
-                        <button onclick="filterNews('Formação')" class="news-filter px-3.5 py-1.5 rounded-lg bg-anca-offwhite text-slate-700 hover:bg-anca-light text-xs font-bold uppercase cursor-pointer">Formação</button>
-                        <button onclick="filterNews('Institucional')" class="news-filter px-3.5 py-1.5 rounded-lg bg-anca-offwhite text-slate-700 hover:bg-anca-light text-xs font-bold uppercase cursor-pointer">Institucional</button>
+                <div class="relative overflow-hidden rounded-3xl bg-anca-dark text-white p-7 sm:p-10 mb-9 border-b-4 border-anca-green">
+                    <div class="absolute -right-12 -top-20 w-72 h-72 rounded-full bg-anca-green/20 blur-3xl"></div>
+                    <div class="relative z-10 max-w-2xl">
+                        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.22em] text-anca-vibrant"><span class="w-2 h-2 rounded-full bg-anca-vibrant"></span> Atualidade alviverde</span>
+                        <h1 class="font-display font-bold text-3xl sm:text-5xl uppercase mt-3">Notícias do <span class="text-anca-vibrant">Ançã FC</span></h1>
+                        <p class="text-emerald-50/80 text-sm sm:text-base leading-relaxed mt-4">Acompanha as novidades, os momentos das equipas e a atividade do clube dentro e fora do campo.</p>
                     </div>
                 </div>
 
-                <div id="news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- Preenchido via JS -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-7">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-anca-green">Em destaque</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-anca-dark uppercase mt-1">Últimas notícias</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar notícias">
+                        <button onclick="filterNews('TODAS')" class="news-filter is-selected px-4 py-2 rounded-full bg-anca-green text-white text-xs font-bold uppercase cursor-pointer">Todas</button>
+                        <button onclick="filterNews('Equipa Sénior')" class="news-filter px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-anca-green text-xs font-bold uppercase cursor-pointer">Equipa Sénior</button>
+                        <button onclick="filterNews('Formação')" class="news-filter px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-anca-green text-xs font-bold uppercase cursor-pointer">Formação</button>
+                        <button onclick="filterNews('Institucional')" class="news-filter px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-anca-green text-xs font-bold uppercase cursor-pointer">Clube</button>
+                    </div>
                 </div>
+                <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                <p class="mt-8 text-center text-xs text-slate-500">Área demonstrativa: os textos e imagens apresentados são exemplos e deverão ser substituídos por notícias e fotografias validadas pelo clube.</p>
             </div>
         </section>
 
@@ -945,7 +833,7 @@
     ====================================================================== -->
     <footer class="bg-anca-dark text-white pt-12 pb-8 border-t-4 border-anca-green mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-10 border-b border-white/10">
                 <div>
                     <div class="flex items-center gap-3 mb-3">
                         <div class="w-11 h-11 rounded-full bg-white p-1 flex items-center justify-center">
@@ -968,7 +856,6 @@
                         <li><button onclick="navigateTo('clube')" class="hover:text-white cursor-pointer">O Clube & História</button></li>
                         <li><button onclick="navigateTo('futebol')" class="hover:text-white cursor-pointer">Futebol & Formação</button></li>
                         <li><button onclick="navigateTo('socios')" class="hover:text-white cursor-pointer">Sócios & Bilheteira</button></li>
-                        <li><button onclick="navigateTo('loja')" class="hover:text-white cursor-pointer">Loja Oficial</button></li>
                         <li><button onclick="navigateTo('noticias')" class="hover:text-white cursor-pointer">Notícias</button></li>
                     </ul>
                 </div>
@@ -986,20 +873,6 @@
                         <li>Secretaria: +351 239 961 000</li>
                     </ul>
                 </div>
-
-                <div>
-                    <h4 class="font-display font-bold text-base uppercase tracking-wider text-anca-vibrant mb-3">Pagamentos Aceites</h4>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-2.5 py-1 rounded bg-white text-anca-dark font-bold text-[11px]">MB WAY</span>
-                        <span class="px-2.5 py-1 rounded bg-white text-anca-dark font-bold text-[11px]">Multibanco</span>
-                        <span class="px-2.5 py-1 rounded bg-white text-[#003087] font-bold text-[11px]">PayPal</span>
-                        <span class="px-2.5 py-1 rounded bg-white text-slate-800 font-bold text-[11px]">Visa / Mastercard</span>
-                    </div>
-                    <button onclick="openSourceCodeModal()" class="w-full py-2 px-3 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-emerald-100 flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
-                        <svg class="w-4 h-4 text-anca-vibrant" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-                        <span>Ver Código Separado (HTML/CSS/JS)</span>
-                    </button>
-                </div>
             </div>
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-200/60">
@@ -1008,195 +881,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- =====================================================================
-         MODAL DE PAGAMENTOS & CHECKOUT (MB WAY, MULTIBANCO, PAYPAL, CARTÃO)
-    ====================================================================== -->
-    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-anca-dark/85 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-emerald-200 max-h-[92vh] flex flex-col">
-            <!-- Cabeçalho Checkout -->
-            <div class="bg-anca-dark px-6 py-4 flex items-center justify-between border-b-4 border-anca-green flex-shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center">
-                        <svg viewBox="0 0 200 245" class="w-full h-full"><use href="#anca-official-crest"/></svg>
-                    </div>
-                    <div>
-                        <span class="text-[11px] font-bold uppercase tracking-widest text-anca-vibrant block">Tesouraria Digital Ançã FC</span>
-                        <h3 class="font-display font-bold text-xl text-white uppercase">Checkout & Pagamento Seguro</h3>
-                    </div>
-                </div>
-                <button onclick="closeModal('checkout-modal')" class="text-white/70 hover:text-white p-1.5 rounded-lg hover:bg-white/10 cursor-pointer">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-
-            <!-- Corpo Checkout -->
-            <div id="checkout-body" class="p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Coluna Esquerda: Resumo do Pedido + Adição Rápida -->
-                <div class="lg:col-span-5 bg-anca-offwhite p-5 rounded-2xl border border-emerald-100 flex flex-col justify-between">
-                    <div>
-                        <h4 class="font-display font-bold text-lg text-anca-dark uppercase mb-3">Resumo do Carrinho</h4>
-                        
-                        <div id="checkout-items-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-1 mb-4">
-                            <!-- Itens inseridos via JS -->
-                        </div>
-
-                        <!-- Adicionar rapidamente se vazio ou quiser juntar -->
-                        <div class="pt-3 border-t border-emerald-200/70">
-                            <p class="text-[11px] font-bold uppercase text-slate-500 mb-2">Adicionar Pagamento Rápido:</p>
-                            <div class="flex flex-wrap gap-1.5">
-                                <button type="button" onclick="addToCart('quota-efetivo', 'Quota Anual: Sócio Efetivo (2026/27)', 30.00, 'Quotas de Sócio')" class="px-2.5 py-1 rounded bg-white border border-emerald-200 text-xs font-semibold text-anca-dark hover:bg-anca-light cursor-pointer">+ Quota Sócio (30€)</button>
-                                <button type="button" onclick="addToCart('bilhete-geral', 'Bilhete Jogo: Ançã FC vs AD Nogueirense', 5.00, 'Bilheteira')" class="px-2.5 py-1 rounded bg-white border border-emerald-200 text-xs font-semibold text-anca-dark hover:bg-anca-light cursor-pointer">+ Bilhete Jogo (5€)</button>
-                                <button type="button" onclick="addToCart('cachecol-oficial', 'Cachecol Oficial Alviverde', 12.00, 'Loja Oficial')" class="px-2.5 py-1 rounded bg-white border border-emerald-200 text-xs font-semibold text-anca-dark hover:bg-anca-light cursor-pointer">+ Cachecol (12€)</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-6 pt-4 border-t-2 border-anca-green/20">
-                        <div class="flex items-center justify-between text-sm text-slate-600 mb-1">
-                            <span>Subtotal</span>
-                            <span id="checkout-subtotal">0,00€</span>
-                        </div>
-                        <div class="flex items-center justify-between text-lg font-display font-bold text-anca-dark uppercase">
-                            <span>Total a Pagar</span>
-                            <span id="checkout-total" class="text-2xl text-anca-green">0,00€</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Coluna Direita: Dados do Pagador & Seleção do Método de Pagamento -->
-                <div class="lg:col-span-7 space-y-5">
-                    <div>
-                        <h4 class="font-display font-bold text-lg text-anca-dark uppercase mb-3">1. Dados do Sócio / Cliente</h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Nome Completo *</label>
-                                <input id="pay-name" type="text" required placeholder="Ex: António Silva" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-anca-green outline-none text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Email para Comprovativo *</label>
-                                <input id="pay-email" type="email" required placeholder="antonio@exemplo.pt" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-anca-green outline-none text-sm">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h4 class="font-display font-bold text-lg text-anca-dark uppercase mb-3">2. Escolha o Método de Pagamento</h4>
-                        <!-- Botões dos Métodos -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
-                            <button type="button" onclick="selectPaymentMethod('mbway')" id="pm-btn-mbway" class="pm-btn p-3 rounded-xl border-2 border-anca-green bg-anca-light text-anca-dark font-bold text-xs flex flex-col items-center justify-center gap-1 cursor-pointer">
-                                <span class="px-2 py-0.5 rounded bg-red-600 text-white font-extrabold text-[10px]">MB WAY</span>
-                                <span>Telemóvel</span>
-                            </button>
-                            <button type="button" onclick="selectPaymentMethod('multibanco')" id="pm-btn-multibanco" class="pm-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs flex flex-col items-center justify-center gap-1 cursor-pointer">
-                                <span class="px-2 py-0.5 rounded bg-blue-800 text-white font-extrabold text-[10px]">MB</span>
-                                <span>Multibanco</span>
-                            </button>
-                            <button type="button" onclick="selectPaymentMethod('paypal')" id="pm-btn-paypal" class="pm-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs flex flex-col items-center justify-center gap-1 cursor-pointer">
-                                <span class="px-2 py-0.5 rounded bg-[#003087] text-white font-extrabold text-[10px]">PayPal</span>
-                                <span>Conta PayPal</span>
-                            </button>
-                            <button type="button" onclick="selectPaymentMethod('cartao')" id="pm-btn-cartao" class="pm-btn p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs flex flex-col items-center justify-center gap-1 cursor-pointer">
-                                <span class="px-2 py-0.5 rounded bg-slate-800 text-white font-extrabold text-[10px]">VISA / MC</span>
-                                <span>Cartão</span>
-                            </button>
-                        </div>
-
-                        <!-- Painel Dinâmico MB WAY -->
-                        <div id="pm-panel-mbway" class="pm-panel p-4 rounded-xl bg-anca-offwhite border border-emerald-200 space-y-3">
-                            <p class="text-xs text-slate-600">Introduza o seu número de telemóvel associado ao <strong>MB WAY</strong>. Receberá uma notificação na app para confirmar o pagamento em 4 minutos.</p>
-                            <div>
-                                <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Número de Telemóvel (+351) *</label>
-                                <input id="mbway-phone" type="tel" maxlength="9" placeholder="912345678" class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:border-anca-green outline-none text-sm font-semibold tracking-wider">
-                            </div>
-                        </div>
-
-                        <!-- Painel Dinâmico Multibanco -->
-                        <div id="pm-panel-multibanco" class="pm-panel hidden p-4 rounded-xl bg-anca-offwhite border border-emerald-200 space-y-3">
-                            <p class="text-xs text-slate-600">Será gerada imediatamente uma <strong>Referência Multibanco</strong> válida para pagamento em qualquer caixa Multibanco ou Homebanking.</p>
-                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 grid grid-cols-3 gap-2 text-center">
-                                <div>
-                                    <span class="block text-[10px] uppercase text-slate-400 font-bold">Entidade</span>
-                                    <span class="font-display font-bold text-lg text-anca-dark">21800</span>
-                                </div>
-                                <div>
-                                    <span class="block text-[10px] uppercase text-slate-400 font-bold">Referência</span>
-                                    <span id="mb-ref-preview" class="font-display font-bold text-lg text-anca-green">194 100 651</span>
-                                </div>
-                                <div>
-                                    <span class="block text-[10px] uppercase text-slate-400 font-bold">Valor</span>
-                                    <span id="mb-val-preview" class="font-display font-bold text-lg text-anca-dark">0,00€</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Painel Dinâmico PayPal -->
-                        <div id="pm-panel-paypal" class="pm-panel hidden p-4 rounded-xl bg-anca-offwhite border border-emerald-200 space-y-3">
-                            <div class="flex items-center gap-3">
-                                <div class="px-3 py-1.5 rounded-lg bg-[#003087] text-white font-bold text-sm">PayPal</div>
-                                <p class="text-xs text-slate-600">Pagamento internacional seguro através da sua conta <strong>PayPal</strong> ou cartão associado, com proteção ao comprador.</p>
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Email da Conta PayPal *</label>
-                                <input id="paypal-email" type="email" placeholder="conta.paypal@exemplo.com" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:border-anca-green outline-none text-sm">
-                            </div>
-                        </div>
-
-                        <!-- Painel Dinâmico Cartão -->
-                        <div id="pm-panel-cartao" class="pm-panel hidden p-4 rounded-xl bg-anca-offwhite border border-emerald-200 space-y-3">
-                            <div>
-                                <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Número do Cartão *</label>
-                                <input id="cc-number" type="text" maxlength="19" placeholder="0000 0000 0000 0000" oninput="formatCardNumber(this)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:border-anca-green outline-none text-sm font-mono">
-                            </div>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Validade (MM/AA) *</label>
-                                    <input id="cc-expiry" type="text" maxlength="5" placeholder="09/29" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:border-anca-green outline-none text-sm font-mono">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Código CVV *</label>
-                                    <input id="cc-cvv" type="password" maxlength="3" placeholder="123" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:border-anca-green outline-none text-sm font-mono">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="payment-error-msg" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
-
-                    <button type="button" onclick="processPayment()" class="w-full py-3.5 px-6 rounded-xl bg-anca-green hover:bg-anca-deep text-white font-display font-bold uppercase tracking-wider text-base shadow-lg transition-all cursor-pointer">
-                        Confirmar e Efetuar Pagamento
-                    </button>
-                </div>
-            </div>
-
-            <!-- Ecrã de Confirmação / Recibo Digital -->
-            <div id="checkout-receipt" class="hidden p-6 sm:p-8 text-center max-w-xl mx-auto">
-                <div class="w-16 h-16 rounded-full bg-anca-light text-anca-green flex items-center justify-center mx-auto mb-4">
-                    <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-anca-green text-white text-xs font-bold uppercase tracking-wider">Transação Concluída</span>
-                <h4 class="font-display font-bold text-2xl sm:text-3xl text-anca-dark uppercase mt-3 mb-2">Pagamento Registado com Sucesso!</h4>
-                <p id="receipt-subtitle" class="text-sm text-slate-600 mb-5"></p>
-
-                <div class="bg-anca-offwhite rounded-2xl p-5 border border-emerald-200 text-left text-xs space-y-2 mb-6">
-                    <div class="flex justify-between"><span class="text-slate-500">N.º Comprovativo:</span><strong id="rec-id" class="text-anca-dark font-mono">AFC-2026-8841</strong></div>
-                    <div class="flex justify-between"><span class="text-slate-500">Titular:</span><strong id="rec-name" class="text-anca-dark"></strong></div>
-                    <div class="flex justify-between"><span class="text-slate-500">Método Utilizado:</span><strong id="rec-method" class="text-anca-green uppercase"></strong></div>
-                    <div class="flex justify-between"><span class="text-slate-500">Total Liquidado:</span><strong id="rec-total" class="text-anca-dark text-sm"></strong></div>
-                    <div id="rec-extra-info" class="pt-2 border-t border-emerald-200/70 text-slate-600"></div>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-center gap-3">
-                    <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-anca-offwhite hover:bg-anca-light text-anca-dark border border-emerald-200 font-semibold text-xs cursor-pointer">
-                        Imprimir Comprovativo
-                    </button>
-                    <button type="button" onclick="resetAndCloseCheckout()" class="px-6 py-2.5 rounded-xl bg-anca-green text-white font-display font-bold uppercase tracking-wider text-xs cursor-pointer">
-                        Concluir e Voltar ao Site
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- =====================================================================
          MODAL: INSCRIÇÃO NAS CAPTAÇÕES DE FORMAÇÃO
@@ -1311,7 +995,7 @@
     </div>
 
     <!-- =====================================================================
-         JAVASCRIPT DA APLICAÇÃO (NAVEGAÇÃO, PLANTEL, LOJA, PAGAMENTOS)
+         JAVASCRIPT DA APLICAÇÃO (NAVEGAÇÃO, PLANTEL E NOTÍCIAS)
     ====================================================================== -->
     <script>
         /* -------------------------------------------------------------------
@@ -1428,149 +1112,78 @@
             activeBtn.classList.remove('bg-anca-offwhite', 'text-anca-dark');
             activeBtn.classList.add('bg-anca-green', 'text-white');
         }
-
+/* -------------------------------------------------------------------
         /* -------------------------------------------------------------------
-           4. LOJA OFICIAL & RENDERIZAÇÃO DE PRODUTOS
-        -------------------------------------------------------------------- */
-        const storeProducts = [
-            {
-                id: 'camisola-principal',
-                name: 'Camisola Principal Alviverde 26/27',
-                category: 'Equipamento Oficial',
-                price: 35.00,
-                desc: 'Riscas verticais verde e branco com emblema bordado no peito e tecido respirável.',
-                badge: 'Novo 26/27'
-            },
-            {
-                id: 'camisola-alternativa',
-                name: 'Camisola Alternativa Pedra de Ançã',
-                category: 'Equipamento Oficial',
-                price: 35.00,
-                desc: 'Branco puro inspirado na Pedra de Ançã com detalhes em verde esmeralda.',
-                badge: 'Edição Especial'
-            },
-            {
-                id: 'cachecol-oficial',
-                name: 'Cachecol Oficial Ançã Futebol Clube',
-                category: 'Acessórios',
-                price: 12.00,
-                desc: 'Cachecol jacquard de dupla face com inscrição "Orgulho Alviverde • Desde 1941".',
-                badge: 'Mais Vendido'
-            },
-            {
-                id: 'fato-treino',
-                name: 'Fato de Treino Oficial de Passeio',
-                category: 'Treino & Passeio',
-                price: 48.00,
-                desc: 'Conjunto técnico verde escuro e branco utilizado pelo plantel sénior.',
-                badge: 'Plantel'
-            },
-            {
-                id: 'bone-afc',
-                name: 'Boné Oficial Escudo Bordado',
-                category: 'Acessórios',
-                price: 10.00,
-                desc: 'Boné ajustável verde clube com o escudo coroado do Ançã FC em relevo.',
-                badge: 'Clássico'
-            },
-            {
-                id: 'galhardete',
-                name: 'Galhardete Comemorativo 85 Anos',
-                category: 'Colecionismo',
-                price: 8.50,
-                desc: 'Galhardete oficial em cetim branco com franja verde para colecionadores.',
-                badge: 'Coleção'
-            }
-        ];
-
-        function renderStore() {
-            const grid = document.getElementById('store-grid');
-            grid.innerHTML = storeProducts.map(item => `
-                <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col justify-between">
-                    <div>
-                        <div class="h-44 pitch-pattern relative flex items-center justify-center p-6">
-                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-anca-vibrant text-anca-dark font-display font-bold text-[11px] uppercase">${item.badge}</span>
-                            <div class="w-20 h-20 rounded-full bg-white p-2 shadow-lg">
-                                <svg viewBox="0 0 200 245" class="w-full h-full"><use href="#anca-official-crest"/></svg>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-anca-green">${item.category}</span>
-                            <h3 class="font-display font-bold text-xl text-anca-dark uppercase mt-1 mb-2">${item.name}</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between">
-                        <span class="font-display font-bold text-2xl text-anca-dark">${item.price.toFixed(2).replace('.', ',')}€</span>
-                        <button onclick="addToCart('${item.id}', '${item.name}', ${item.price}, '${item.category}', true)" class="px-4 py-2.5 rounded-xl bg-anca-green hover:bg-anca-deep text-white font-display font-bold uppercase text-xs tracking-wider shadow cursor-pointer">
-                            Comprar Agora
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-        renderStore();
-
-        /* -------------------------------------------------------------------
-           5. NOTÍCIAS & FILTROS
+           NOTÍCIAS & FILTROS
         -------------------------------------------------------------------- */
         const newsArticles = [
             {
                 category: 'Equipa Sénior',
-                date: '15 de Novembro, 2026',
-                title: 'Triunfo categórico fora de portas reforça ambição na Divisão de Honra',
-                image: 'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&q=80',
-                excerpt: 'Vitória por 1-3 na deslocação ao campo do Febres SC mantém o Ançã FC na luta direta pela liderança.',
+                date: 'Conteúdo demonstrativo',
+                title: 'A equipa sénior prepara os próximos desafios',
+                image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9Ijc2MCIgdmlld0JveD0iMCAwIDEyMDAgNzYwIj4KICAgIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwNTJkMWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODdiNDgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICAgIDxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9Ijc2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9Ijk3MCIgY3k9IjEyMCIgcj0iMjUwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMDUiLz48Y2lyY2xlIGN4PSIxNjAiIGN5PSI2NTAiIHI9IjI2MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjA0Ii8+CiAgICA8cGF0aCBkPSJNMCA1MjAgUTMwMCA0MzAgNjAwIDUyMCBUMTIwMCA1MDAgVjc2MCBIMFoiIGZpbGw9IiMwMDFmMTMiIG9wYWNpdHk9Ii4zNSIvPgogICAgPGcgb3BhY2l0eT0iLjE4IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTkwIDEwMEgxMTEwVjY2MEg5MFoiLz48Y2lyY2xlIGN4PSI2MDAiIGN5PSIzODAiIHI9IjExNSIvPjxwYXRoIGQ9Ik02MDAgMTAwVjY2ME05MCAzODBIMTExMCIvPjwvZz4KICAgIDxjaXJjbGUgY3g9IjYwMCIgY3k9IjMzMCIgcj0iOTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I4ZjJkMiIgc3Ryb2tlLXdpZHRoPSI5IiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik01NTUgMjg1bDkwIDkwbTAtOTBsLTkwIDkwIiBzdHJva2U9IiNiOGYyZDIiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjkiLz4KICAgIDx0ZXh0IHg9IjYwMCIgeT0iNTYwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1NCIgZm9udC13ZWlnaHQ9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiI+QU7Dh8ODIEZDPC90ZXh0PgogICAgPHRleHQgeD0iNjAwIiB5PSI2MTAiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2I5ZThjZiI+RVFVSVBBIFPDiU5JT1I8L3RleHQ+PC9zdmc+',
+                excerpt: 'Acompanha a preparação da equipa principal e fica a par das novidades relacionadas com a competição.',
                 paragraphs: [
-                    'A equipa principal do Ançã Futebol Clube conquistou uma vitória expressiva por 1-3 na deslocação ao campo do Febres SC.',
-                    'Com uma exibição solidária e eficaz, o conjunto alviverde somou três pontos fundamentais antes da receção à AD Nogueirense no Parque Desportivo de Ançã.'
+                    'Esta publicação é um exemplo de apresentação de uma notícia da equipa sénior do Ançã Futebol Clube.',
+                    'Nesta área poderão ser divulgadas antevisões, resultados, convocatórias e outros conteúdos relacionados com a equipa principal. Os dados definitivos deverão ser fornecidos e confirmados pelo clube.'
                 ]
             },
             {
                 category: 'Formação',
-                date: '10 de Novembro, 2026',
-                title: 'Torneio de Outono reúne mais de 200 jovens atletas no Parque Desportivo',
-                image: 'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=800&q=80',
-                excerpt: 'Um dia de convívio e desportivismo na vila de Ançã com oito clubes convidados do distrito de Coimbra.',
+                date: 'Conteúdo demonstrativo',
+                title: 'Formação: crescer dentro e fora do campo',
+                image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9Ijc2MCIgdmlld0JveD0iMCAwIDEyMDAgNzYwIj4KICAgIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwNjQ1MmIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODdiNDgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICAgIDxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9Ijc2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9Ijk3MCIgY3k9IjEyMCIgcj0iMjUwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMDUiLz48Y2lyY2xlIGN4PSIxNjAiIGN5PSI2NTAiIHI9IjI2MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjA0Ii8+CiAgICA8cGF0aCBkPSJNMCA1MjAgUTMwMCA0MzAgNjAwIDUyMCBUMTIwMCA1MDAgVjc2MCBIMFoiIGZpbGw9IiMwMDFmMTMiIG9wYWNpdHk9Ii4zNSIvPgogICAgPGcgb3BhY2l0eT0iLjE4IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTkwIDEwMEgxMTEwVjY2MEg5MFoiLz48Y2lyY2xlIGN4PSI2MDAiIGN5PSIzODAiIHI9IjExNSIvPjxwYXRoIGQ9Ik02MDAgMTAwVjY2ME05MCAzODBIMTExMCIvPjwvZz4KICAgIDxjaXJjbGUgY3g9IjYwMCIgY3k9IjMzMCIgcj0iOTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q3ZjVlNCIgc3Ryb2tlLXdpZHRoPSI5IiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik01NTUgMjg1bDkwIDkwbTAtOTBsLTkwIDkwIiBzdHJva2U9IiNkN2Y1ZTQiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjkiLz4KICAgIDx0ZXh0IHg9IjYwMCIgeT0iNTYwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1NCIgZm9udC13ZWlnaHQ9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiI+RlVURUJPTCBERSBGT1JNQcOHw4NPPC90ZXh0PgogICAgPHRleHQgeD0iNjAwIiB5PSI2MTAiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNjAwIiBsZXR0ZXItc3BhY2luZz0iNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2I5ZThjZiI+Q1JFU0NFUiBKVU5UT1M8L3RleHQ+PC9zdmc+',
+                excerpt: 'O futebol de formação promove a aprendizagem, o espírito de equipa e o desenvolvimento dos jovens atletas.',
                 paragraphs: [
-                    'O Parque Desportivo de Ançã encheu-se de famílias e jovens futebolistas durante o Torneio de Outono dos escalões de Traquinas e Benjamins.',
-                    'A iniciativa reforçou o papel formativo do Ançã FC no concelho de Cantanhede.'
+                    'Esta publicação de exemplo destaca o papel do futebol de formação na vida do clube.',
+                    'A secção poderá apresentar atividades dos diferentes escalões, encontros, iniciativas e momentos especiais dos jovens atletas.'
                 ]
             },
             {
                 category: 'Institucional',
-                date: '03 de Novembro, 2026',
-                title: 'Modernização da iluminação LED e novos pagamentos digitais para sócios',
-                image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80',
-                excerpt: 'O clube concluiu a instalação de projetores LED e lançou o portal de pagamentos por MB WAY, Multibanco e PayPal.',
+                date: 'Conteúdo demonstrativo',
+                title: 'O clube: uma comunidade unida pelo verde e branco',
+                image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9Ijc2MCIgdmlld0JveD0iMCAwIDEyMDAgNzYwIj4KICAgIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwNzM1MjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODdiNDgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICAgIDxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9Ijc2MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9Ijk3MCIgY3k9IjEyMCIgcj0iMjUwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMDUiLz48Y2lyY2xlIGN4PSIxNjAiIGN5PSI2NTAiIHI9IjI2MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjA0Ii8+CiAgICA8cGF0aCBkPSJNMCA1MjAgUTMwMCA0MzAgNjAwIDUyMCBUMTIwMCA1MDAgVjc2MCBIMFoiIGZpbGw9IiMwMDFmMTMiIG9wYWNpdHk9Ii4zNSIvPgogICAgPGcgb3BhY2l0eT0iLjE4IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTkwIDEwMEgxMTEwVjY2MEg5MFoiLz48Y2lyY2xlIGN4PSI2MDAiIGN5PSIzODAiIHI9IjExNSIvPjxwYXRoIGQ9Ik02MDAgMTAwVjY2ME05MCAzODBIMTExMCIvPjwvZz4KICAgIDxjaXJjbGUgY3g9IjYwMCIgY3k9IjMzMCIgcj0iOTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YwZDQ4YSIgc3Ryb2tlLXdpZHRoPSI5IiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik01NTUgMjg1bDkwIDkwbTAtOTBsLTkwIDkwIiBzdHJva2U9IiNmMGQ0OGEiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iLjkiLz4KICAgIDx0ZXh0IHg9IjYwMCIgeT0iNTYwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI1NCIgZm9udC13ZWlnaHQ9IjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiI+VklEQSBERSBDTFVCRTwvdGV4dD4KICAgIDx0ZXh0IHg9IjYwMCIgeT0iNjEwIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjYwMCIgbGV0dGVyLXNwYWNpbmc9IjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNiOWU4Y2YiPk9SR1VMSE8gQUxWSVZFUkRFPC90ZXh0Pjwvc3ZnPg==',
+                excerpt: 'Notícias, iniciativas e informações sobre a vida do Ançã FC e a sua ligação à comunidade.',
                 paragraphs: [
-                    'Prosseguindo a modernização do clube, os sócios e adeptos já podem liquidar quotas anuais, bilhetes e artigos da loja oficial através de MB WAY, Referência Multibanco, PayPal ou Cartão.',
-                    'No plano das infraestruturas, a nova iluminação LED do Campo Dr. Américo Couto já está operacional.'
+                    'Este espaço destina-se à divulgação de comunicados e iniciativas institucionais do Ançã Futebol Clube.',
+                    'Poderão ser publicados avisos aos sócios, eventos, parcerias, informações gerais e outras novidades relevantes para a comunidade do clube.'
                 ]
             }
         ];
 
         function filterNews(cat) {
             const grid = document.getElementById('news-grid');
+            if (!grid) return;
             const filtered = cat === 'TODAS' ? newsArticles : newsArticles.filter(n => n.category === cat);
-            grid.innerHTML = filtered.map((n, idx) => `
-                <article class="bg-anca-offwhite rounded-2xl overflow-hidden border border-emerald-100 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="relative h-48">
-                            <img src="${n.image}" alt="${n.title}" onerror="this.src='https://placehold.co/800x500/007A43/FFFFFF?text=Anca+FC'" class="w-full h-full object-cover">
-                            <span class="absolute top-3 left-3 bg-anca-dark text-anca-vibrant font-display font-bold text-xs uppercase px-2.5 py-0.5 rounded">${n.category}</span>
-                        </div>
-                        <div class="p-6">
-                            <span class="text-xs text-slate-400">${n.date}</span>
-                            <h3 class="font-display font-bold text-xl text-anca-dark uppercase mt-1 mb-2">${n.title}</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">${n.excerpt}</p>
+            document.querySelectorAll('.news-filter').forEach(btn => {
+                const selected = btn.textContent.trim().toUpperCase() === (cat === 'TODAS' ? 'TODAS' : cat.toUpperCase());
+                btn.classList.toggle('bg-anca-green', selected);
+                btn.classList.toggle('text-white', selected);
+                btn.classList.toggle('bg-white', !selected);
+                btn.classList.toggle('text-slate-700', !selected);
+                btn.classList.toggle('border', !selected);
+                btn.classList.toggle('border-slate-200', !selected);
+            });
+            grid.innerHTML = filtered.map(n => {
+                const articleIndex = newsArticles.indexOf(n);
+                return `
+                <article class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden bg-anca-dark">
+                        <img src="${n.image}" alt="Imagem ilustrativa: ${n.title}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 rounded-full bg-white/95 text-anca-dark px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider shadow">${n.category}</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-anca-green">${n.date}</span>
+                        <h3 class="font-display font-bold text-xl leading-snug text-anca-dark uppercase mt-3 mb-3">${n.title}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed flex-grow">${n.excerpt}</p>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Ançã Futebol Clube</span>
+                            <button onclick="openNewsModal(${articleIndex})" class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide text-anca-green hover:text-anca-dark cursor-pointer">Ler mais <span aria-hidden="true">→</span></button>
                         </div>
                     </div>
-                    <div class="px-6 pb-5">
-                        <button onclick="openNewsModal(${newsArticles.indexOf(n)})" class="text-xs font-bold uppercase text-anca-green hover:underline cursor-pointer">Ler notícia completa →</button>
-                    </div>
-                </article>
-            `).join('');
+                </article>`;
+            }).join('') || '<p class="col-span-full text-center text-slate-500 py-12">Não existem notícias nesta categoria.</p>';
         }
         filterNews('TODAS');
 
@@ -1581,12 +1194,10 @@
             document.getElementById('news-modal-category').textContent = art.category;
             document.getElementById('news-modal-title').textContent = art.title;
             document.getElementById('news-modal-date').textContent = art.date;
-            document.getElementById('news-modal-body').innerHTML = art.paragraphs.map(p => `<p>${p}</p>`).join('');
+            document.getElementById('news-modal-body').innerHTML = art.paragraphs.map(p => `<p class="text-sm leading-relaxed text-slate-200">${p}</p>`).join('');
             openModal('news-modal');
         }
-
-        /* -------------------------------------------------------------------
-           6. SIMULADOR CARTÃO DE SÓCIO & CAPTAÇÕES
+6. SIMULADOR CARTÃO DE SÓCIO & CAPTAÇÕES
         -------------------------------------------------------------------- */
         function updateMemberCardPreview(val) {
             const nameEl = document.getElementById('card-preview-name');
@@ -1610,187 +1221,7 @@
         }
 
         /* -------------------------------------------------------------------
-           7. SISTEMA DE CARRINHO & PAGAMENTOS (MB WAY, MULTIBANCO, PAYPAL, CARTÃO)
-        -------------------------------------------------------------------- */
-        let cart = [
-            { id: 'quota-efetivo', name: 'Quota Anual: Sócio Efetivo (2026/27)', price: 30.00, category: 'Quotas de Sócio', qty: 1 }
-        ];
-        let selectedPaymentMethod = 'mbway';
-
-        function updateCartBadges() {
-            const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
-            document.getElementById('cart-badge').textContent = totalQty;
-            const storeBadge = document.getElementById('store-cart-count');
-            if (storeBadge) storeBadge.textContent = totalQty;
-        }
-        updateCartBadges();
-
-        function addToCart(id, name, price, category, openModalAfter = false) {
-            const existing = cart.find(item => item.id === id);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ id, name, price, category, qty: 1 });
-            }
-            updateCartBadges();
-            renderCheckoutItems();
-            if (openModalAfter) {
-                openCheckoutModal();
-            }
-        }
-
-        function removeFromCart(id) {
-            cart = cart.filter(item => item.id !== id);
-            updateCartBadges();
-            renderCheckoutItems();
-        }
-
-        function renderCheckoutItems() {
-            const container = document.getElementById('checkout-items-list');
-            const subtotalEl = document.getElementById('checkout-subtotal');
-            const totalEl = document.getElementById('checkout-total');
-            const mbValEl = document.getElementById('mb-val-preview');
-
-            if (cart.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-500 italic py-4 text-center">O carrinho está vazio. Utilize os botões abaixo para adicionar uma quota, bilhete ou artigo da loja.</p>`;
-                subtotalEl.textContent = '0,00€';
-                totalEl.textContent = '0,00€';
-                if (mbValEl) mbValEl.textContent = '0,00€';
-                return;
-            }
-
-            let total = 0;
-            container.innerHTML = cart.map(item => {
-                const lineTotal = item.price * item.qty;
-                total += lineTotal;
-                return `
-                    <div class="bg-white p-3 rounded-xl border border-emerald-100 flex items-center justify-between gap-2 text-xs">
-                        <div>
-                            <span class="text-[10px] font-bold uppercase text-anca-green block">${item.category}</span>
-                            <strong class="text-anca-dark block">${item.name}</strong>
-                            <span class="text-slate-500">Qtd: ${item.qty} × ${item.price.toFixed(2).replace('.', ',')}€</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-display font-bold text-sm text-anca-dark">${lineTotal.toFixed(2).replace('.', ',')}€</span>
-                            <button type="button" onclick="removeFromCart('${item.id}')" class="text-red-500 hover:text-red-700 p-1 cursor-pointer" title="Remover">✕</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const formattedTotal = total.toFixed(2).replace('.', ',') + '€';
-            subtotalEl.textContent = formattedTotal;
-            totalEl.textContent = formattedTotal;
-            if (mbValEl) mbValEl.textContent = formattedTotal;
-        }
-
-        function selectPaymentMethod(method) {
-            selectedPaymentMethod = method;
-            document.querySelectorAll('.pm-btn').forEach(btn => {
-                btn.classList.remove('border-2', 'border-anca-green', 'bg-anca-light', 'text-anca-dark');
-                btn.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-700');
-            });
-            const activeBtn = document.getElementById('pm-btn-' + method);
-            activeBtn.classList.remove('border', 'border-slate-200', 'bg-white', 'text-slate-700');
-            activeBtn.classList.add('border-2', 'border-anca-green', 'bg-anca-light', 'text-anca-dark');
-
-            document.querySelectorAll('.pm-panel').forEach(p => p.classList.add('hidden'));
-            document.getElementById('pm-panel-' + method).classList.remove('hidden');
-            document.getElementById('payment-error-msg').classList.add('hidden');
-        }
-
-        function formatCardNumber(input) {
-            let v = input.value.replace(/\D/g, '').substring(0, 16);
-            input.value = v.replace(/(.{4})/g, '$1 ').trim();
-        }
-
-        function openCheckoutModal() {
-            document.getElementById('checkout-body').classList.remove('hidden');
-            document.getElementById('checkout-receipt').classList.add('hidden');
-            document.getElementById('payment-error-msg').classList.add('hidden');
-            renderCheckoutItems();
-            openModal('checkout-modal');
-        }
-
-        function processPayment() {
-            const errBox = document.getElementById('payment-error-msg');
-            errBox.classList.add('hidden');
-
-            if (cart.length === 0) {
-                errBox.textContent = 'Adicione pelo menos um item (Quota, Bilhete ou Artigo da Loja) antes de pagar.';
-                errBox.classList.remove('hidden');
-                return;
-            }
-
-            const name = document.getElementById('pay-name').value.trim();
-            const email = document.getElementById('pay-email').value.trim();
-
-            if (!name || !email) {
-                errBox.textContent = 'Por favor, preencha o seu Nome Completo e Email para envio do comprovativo.';
-                errBox.classList.remove('hidden');
-                return;
-            }
-
-            let extraReceiptInfo = '';
-            let methodLabel = '';
-
-            if (selectedPaymentMethod === 'mbway') {
-                const phone = document.getElementById('mbway-phone').value.replace(/\D/g, '');
-                if (phone.length !== 9) {
-                    errBox.textContent = 'Introduza um número de telemóvel português válido com 9 dígitos para o MB WAY.';
-                    errBox.classList.remove('hidden');
-                    return;
-                }
-                methodLabel = 'MB WAY (+351 ' + phone + ')';
-                extraReceiptInfo = 'Notificação push enviada para a aplicação MB WAY do telemóvel +351 ' + phone + '. Pagamento confirmado.';
-            } else if (selectedPaymentMethod === 'multibanco') {
-                const ref = Math.floor(100000000 + Math.random() * 899999999).toString().replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
-                methodLabel = 'Referência Multibanco';
-                extraReceiptInfo = `<strong>Dados para Pagamento Multibanco:</strong> Entidade: <strong>21800</strong> | Referência: <strong>${ref}</strong> (Válida por 48 horas).`;
-            } else if (selectedPaymentMethod === 'paypal') {
-                const ppEmail = document.getElementById('paypal-email').value.trim();
-                if (!ppEmail) {
-                    errBox.textContent = 'Por favor, indique o email associado à sua conta PayPal.';
-                    errBox.classList.remove('hidden');
-                    return;
-                }
-                methodLabel = 'PayPal (' + ppEmail + ')';
-                extraReceiptInfo = 'Transação autorizada via PayPal Checkout. Comprovativo enviado para ' + email + '.';
-            } else if (selectedPaymentMethod === 'cartao') {
-                const cc = document.getElementById('cc-number').value.replace(/\s/g, '');
-                const exp = document.getElementById('cc-expiry').value.trim();
-                const cvv = document.getElementById('cc-cvv').value.trim();
-                if (cc.length < 16 || exp.length < 4 || cvv.length < 3) {
-                    errBox.textContent = 'Verifique os dados do Cartão de Crédito/Débito (16 dígitos, validade e CVV).';
-                    errBox.classList.remove('hidden');
-                    return;
-                }
-                methodLabel = 'Cartão Bancário (•••• ' + cc.slice(-4) + ')';
-                extraReceiptInfo = 'Pagamento por cartão processado com segurança 3D Secure.';
-            }
-
-            const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0).toFixed(2).replace('.', ',') + '€';
-            const txId = 'AFC-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
-
-            document.getElementById('rec-id').textContent = txId;
-            document.getElementById('rec-name').textContent = name;
-            document.getElementById('rec-method').textContent = methodLabel;
-            document.getElementById('rec-total').textContent = total;
-            document.getElementById('rec-extra-info').innerHTML = extraReceiptInfo;
-            document.getElementById('receipt-subtitle').textContent = `Enviámos o recibo oficial e os detalhes da encomenda para ${email}.`;
-
-            document.getElementById('checkout-body').classList.add('hidden');
-            document.getElementById('checkout-receipt').classList.remove('hidden');
-        }
-
-        function resetAndCloseCheckout() {
-            cart = [];
-            updateCartBadges();
-            closeModal('checkout-modal');
-        }
-
-        /* -------------------------------------------------------------------
-           8. UTILITÁRIOS GERAIS (MODAIS, MAPA, COPIAR MORADA, CÓDIGO SEPARADO)
+           7. UTILITÁRIOS GERAIS (MODAIS, MAPA, COPIAR MORADA, CÓDIGO SEPARADO)
         -------------------------------------------------------------------- */
         function openModal(id) {
             const el = document.getElementById(id);
@@ -1830,104 +1261,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ançã Futebol Clube | Site Oficial</title>
-    <script src="https://cdn.tailwindcss.com"><\/script>
+    <title>Ançã Futebol Clube</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Barra de Navegação Autónoma Multi-Página -->
-    <header class="sticky top-0 z-40 bg-[#02301B] text-white border-b-4 border-[#007A43]">
-        <nav class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-            <button onclick="navigateTo('inicio')" class="font-bold uppercase">Ançã FC</button>
-            <div class="flex gap-2">
-                <button onclick="navigateTo('inicio')" class="nav-link active-nav">Início</button>
-                <button onclick="navigateTo('clube')" class="nav-link">O Clube</button>
-                <button onclick="navigateTo('futebol')" class="nav-link">Futebol</button>
-                <button onclick="navigateTo('socios')" class="nav-link">Sócios</button>
-                <button onclick="navigateTo('loja')" class="nav-link">Loja</button>
-                <button onclick="navigateTo('noticias')" class="nav-link">Notícias</button>
-            </div>
-            <button onclick="openCheckoutModal()">Pagamentos (<span id="cart-badge">0</span>)</button>
-        </nav>
-    </header>
-
-    <!-- Vistas Independentes -->
-    <main>
-        <section id="page-inicio" class="page-view active">...</section>
-        <section id="page-clube" class="page-view">...</section>
-        <section id="page-futebol" class="page-view">...</section>
-        <section id="page-socios" class="page-view">...</section>
-        <section id="page-loja" class="page-view">...</section>
-        <section id="page-noticias" class="page-view">...</section>
-    </main>
-
+    <header><h1>Ançã FC</h1></header>
+    <main><h2>Bem-vindo ao Ançã FC</h2></main>
     <script src="app.js"><\/script>
 </body>
 </html>`,
-            css: `/* =====================================================
-   style.css - Identidade Visual Alviverde Ançã FC
-===================================================== */
-:root {
-    --anca-dark: #02301B;
-    --anca-green: #007A43;
-    --anca-vibrant: #10B981;
-    --anca-offwhite: #F4F9F6;
-}
-
-.alviverde-stripes-light {
-    background-color: var(--anca-offwhite);
-    background-image: repeating-linear-gradient(
-        90deg,
-        rgba(0, 122, 67, 0.03) 0px,
-        rgba(0, 122, 67, 0.03) 44px,
-        rgba(255, 255, 255, 0.65) 44px,
-        rgba(255, 255, 255, 0.65) 88px
-    );
-}
-
-.page-view {
-    display: none;
-    animation: pageFadeIn 0.35s ease forwards;
-}
-.page-view.active {
-    display: block;
-}
-
-.nav-link.active-nav {
-    background-color: var(--anca-green);
-    color: #FFFFFF;
-}
-
-@keyframes pageFadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}`,
-            js: `/* =====================================================
-   app.js - Navegação Autónoma & Pagamentos (MB WAY / MB / PayPal)
-===================================================== */
-function navigateTo(pageId) {
-    document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+            css: `body { margin: 0; font-family: Arial, sans-serif; }
+header { background: #02301B; color: white; padding: 1rem; }`,
+            js: `function navigateTo(pageId) {
+    document.querySelectorAll('.page-view').forEach(page => page.classList.remove('active'));
     document.getElementById('page-' + pageId)?.classList.add('active');
-    document.querySelectorAll('.nav-link').forEach(btn => {
-        btn.classList.toggle('active-nav', btn.dataset.page === pageId);
-    });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// Gestão de Carrinho e Checkout Multi-Método
-let cart = [];
-let selectedPaymentMethod = 'mbway';
-
-function addToCart(id, name, price, category) {
-    const item = cart.find(i => i.id === id);
-    item ? item.qty++ : cart.push({ id, name, price, category, qty: 1 });
-    renderCheckoutItems();
-}
-
-function selectPaymentMethod(method) {
-    selectedPaymentMethod = method;
-    document.querySelectorAll('.pm-panel').forEach(p => p.classList.add('hidden'));
-    document.getElementById('pm-panel-' + method).classList.remove('hidden');
 }`
         };
 
